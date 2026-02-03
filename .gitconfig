@@ -1,0 +1,11 @@
+[user]
+    email = 12samn@gmail.com
+    name = Sam Nelson
+[core]
+    excludesfile = ~/.gitignore_global
+    hooksPath = ~/.git-hooks
+[alias]
+    co = checkout
+    br = branch
+    st = status
+    last = log -1 HEAD

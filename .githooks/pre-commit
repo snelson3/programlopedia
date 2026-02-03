@@ -1,0 +1,18 @@
+#!bin/bash
+
+# Get staged files safely (handles spaces)
+staged_files=$(git diff --cached --name-only)
+
+if echo "$staged_files" | xargs grep -n "SAMDEBUG" --color=never -I -H 2>/dev/null; then
+    echo "Commit blocked: SAMDEBUG found in staged files."
+    exit 1
+fi
+
+# 2. Check filenames
+if echo "$staged_files" | grep -i "SAMDEBUG" >/dev/null; then
+    echo "Commit blocked: filename contains SAMDEBUG."
+    echo "$staged_files" | grep -i "SAMDEBUG"
+    exit 1
+fi
+
+exit 0
